@@ -1,0 +1,15 @@
+version: "3"
+
+services:
+  airflow:
+    image: apache/airflow:2.9.3
+    container_name: airflow
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./spark_jobs:/opt/airflow/spark_jobs
+      - ./data:/opt/airflow/data
+    environment:
+      - AIRFLOW__CORE__EXECUTOR=SequentialExecutor
+    command: bash -c "airflow db migrate && airflow users create --username airflow --password airflow --firstname admin --lastname admin --role Admin --email admin@example.com && airflow webserver"
